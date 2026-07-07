@@ -176,25 +176,30 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.transparent,
+      isScrollControlled: true,
       builder: (context) => Container(
-        padding: const EdgeInsets.all(25),
+        constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.65),
+        padding: const EdgeInsets.fromLTRB(25, 25, 25, 0),
         decoration: const BoxDecoration(
           gradient: LinearGradient(begin: Alignment.topCenter, end: Alignment.bottomCenter, colors: [Color(0xFF1A1A2E), Color(0xFF16213E)]),
           borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(margin: const EdgeInsets.only(bottom: 20), width: 50, height: 5,
-              decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(3))),
-            const Row(children: [Icon(Icons.emoji_events, color: Color(0xFFFFD700), size: 28), SizedBox(width: 10),
-              Text('Achievements', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold))]),
-            const SizedBox(height: 20),
-            _buildAchievementItem('First Race', 'Complete your first race', true),
-            _buildAchievementItem('Speed Demon', 'Reach 2x speed', true),
-            _buildAchievementItem('Survivor', 'Survive 60 seconds', false),
-            _buildAchievementItem('Collector', 'Collect 10 power-ups', false),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(margin: const EdgeInsets.only(bottom: 20), width: 50, height: 5,
+                decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.3), borderRadius: BorderRadius.circular(3))),
+              const Row(children: [Icon(Icons.emoji_events, color: Color(0xFFFFD700), size: 28), SizedBox(width: 10),
+                Text('Achievements', style: TextStyle(color: Colors.white, fontSize: 22, fontWeight: FontWeight.bold))]),
+              const SizedBox(height: 20),
+              _buildAchievementItem('First Race', 'Complete your first race', true),
+              _buildAchievementItem('Speed Demon', 'Reach 2x speed', true),
+              _buildAchievementItem('Survivor', 'Survive 60 seconds', false),
+              _buildAchievementItem('Collector', 'Collect 10 power-ups', false),
+              const SizedBox(height: 25),
+            ],
+          ),
         ),
       ),
     );
